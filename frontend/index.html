@@ -4,268 +4,259 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TruthBot - AI-Powered Fake News Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header Section -->
-        <div class="header">
-            <div class="logo">
-                TruthBot
+    <div class="page">
+
+        <!-- Header -->
+        <header class="header">
+            <a href="#top" class="logo">
+                <span class="logo-mark">T</span>
+                <span class="logo-text">TRUTHBOT</span>
+            </a>
+            <nav class="nav">
+                <a href="#analyzer">Analyzer</a>
+                <a href="#why">Why TruthBot</a>
+                <a href="#tools">Tools</a>
+            </nav>
+            <button class="upgrade-btn" onclick="selectTool('upgrade')">
+                Upgrade <span class="arrow">&rarr;</span>
+            </button>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <div class="hero-left">
+                <div class="eyebrow"><span class="eyebrow-line"></span>AI-Powered Media Intelligence</div>
+                <h1 class="hero-title">
+                    Question<br>the<br><span class="red">Headline.</span>
+                </h1>
+                <p class="hero-copy">
+                    Cut through the noise. TruthBot investigates language, sources, and context
+                    so you can decide what deserves your trust.
+                </p>
+                <a href="#analyzer" class="text-link">Check a story <span class="arrow">&rarr;</span></a>
             </div>
-            <button class="upgrade-btn"onclick="selectTool('upgrade')">🚀 Upgrade to Premium</button>
-        </div>
+            <div class="hero-right">
+                <img src="ai.jpg" alt="Phone showing a fake news headline">
+                <div class="stamp">Verify before you share</div>
+                <div class="issue-tag">Issue 01 &mdash; Media Literacy</div>
+            </div>
+        </section>
 
-        <!-- Main Analysis Section -->
-        <div class="main-card">
-            <h1 class="title">AI-Powered Fake News Detection</h1>
-            <p class="subtitle">Paste your news article below and let our advanced AI determine its authenticity</p>
+        <!-- Analyzer -->
+        <section class="analyzer" id="analyzer">
+            <div class="analyzer-intro">
+                <div class="eyebrow light"><span class="eyebrow-line"></span>Instant Analysis</div>
+                <h2 class="section-title-light">Put the story to the test.</h2>
+                <p>
+                    Add a headline and the article text. We'll scan for credibility signals,
+                    bias, and patterns often found in misleading content.
+                </p>
+            </div>
 
-            <div class="input-container">
-                <input 
-                    type="text" 
-                    class="text-input" 
-                    id="newsTitle" 
-                    placeholder="Enter the news article title here..."
-                    style="margin-bottom: 10px;"
-                >
-            
-                <textarea 
-                    class="text-input" 
-                    id="newsText"
-                    placeholder="Paste your news article content here..."
-                    rows="8"
-                ></textarea>
-            
-                
-                <div class="input-actions">
-                    <div class="action-buttons">
-                        <button class="action-btn" onclick="clearText()">
-                            
-                            Clear
-                        </button>
-                        <button class="action-btn" onclick="pasteText()">
-                            <span class="btn-icon">📋</span>
-                            Paste
-                        </button>
+            <div class="analyzer-card">
+                <label class="field-label" for="newsTitle">Article Headline</label>
+                <input type="text" class="field" id="newsTitle" placeholder="Enter the news article title">
+
+                <label class="field-label" for="newsText">Article Content</label>
+                <textarea class="field" id="newsText" rows="6"
+                    placeholder="Paste the full article or a section you want to verify"></textarea>
+
+                <div class="card-actions">
+                    <div class="mini-links">
+                        <button type="button" class="mini-link" onclick="clearText()">Clear</button>
+                        <button type="button" class="mini-link" onclick="pasteText()">Paste</button>
                     </div>
-                    <button class="primary-btn" id="analyzeBtn" onclick="analyzeNews()">
-                        <span class="btn-icon"></span>
-                        Analyze
+                    <button class="analyze-btn" id="analyzeBtn" onclick="analyzeNews()">
+                        Analyze Article <span class="arrow">&rarr;</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- Results Section -->
-            <div class="result-container" id="resultContainer">
-                <button class="close-btn" id="closeResult">&times;</button>
-                <div class="result-header">
-                    <div class="result-icon" id="resultIcon"></div>
-                    <div class="result-text">
-                        <div class="result-title" id="resultTitle"></div>
-                        <div class="result-subtitle" id="resultSubtitle"></div>
+                <!-- Results -->
+                <div class="result-container" id="resultContainer">
+                    <button class="result-close" id="closeResult" aria-label="Close result">&times;</button>
+                    <div class="result-header">
+                        <div class="result-icon" id="resultIcon"></div>
+                        <div class="result-text">
+                            <div class="result-title" id="resultTitle"></div>
+                            <div class="result-subtitle" id="resultSubtitle"></div>
+                        </div>
                     </div>
-                </div>
-                <div class="confidence-section">
-                    <div class="confidence-label">Confidence Level</div>
-                    <div class="confidence-bar">
-                        <div class="confidence-fill" id="confidenceFill"></div>
+                    <div class="confidence-section">
+                        <div class="confidence-top">
+                            <span class="confidence-label">Confidence Level</span>
+                            <span class="confidence-text" id="confidenceText"></span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
                     </div>
-                    <div class="confidence-text" id="confidenceText"></div>
+                    <div class="result-details" id="resultDetails"></div>
                 </div>
-                <div class="result-details" id="resultDetails"></div>
             </div>
-        </div>
+        </section>
 
-        <section class="banner">
-            <div class="image">
-              <img src="ai.jpg" alt="Artwork 2">
-              <span class="tag" style="background:#4e9f6e;">Inspiration</span>
-          </div>
-          <div class="text">
-              <h1>From Headlines to Truth</h1>
-              <p>How data-driven analysis, natural language processing, and machine learning work together to distinguish credible journalism from misleading information in today’s fast-moving digital world. By evaluating linguistic patterns, context, and source reliability, TruthBot doesn’t just flag suspicious content—it provides a deeper understanding of why information may be misleading. In an era where news spreads instantly across multiple platforms, TruthBot ensures that every reader is empowered with the tools to critically assess what they consume, turning overwhelming streams of information into clarity and confidence.</p>
-              <button class="order-btn" style="background:#4e9f6e;"onclick="openModal()">Model</button>
-          </div>
-           <!-- Modal -->
-        <div class="modal-overlay" id="modelModal">
+        <!-- Why TruthBot -->
+        <section class="why" id="why">
+            <div class="why-side">
+                <span class="why-num">02</span>
+                <span class="why-label">Why TruthBot?</span>
+            </div>
+            <div class="why-main">
+                <div class="eyebrow"><span class="eyebrow-line"></span>From Headlines to Truth</div>
+                <h2 class="why-title">Fast news<br>needs<br><span class="red">better<br>questions.</span></h2>
+                <p class="why-copy">
+                    Misinformation moves quickly. TruthBot helps readers slow down, inspect the
+                    evidence, and understand what makes a story credible. By evaluating linguistic
+                    patterns, context, and source reliability, it doesn't just flag suspicious
+                    content, it shows why information may be misleading. Built for students,
+                    researchers, and everyday readers who want clarity without the jargon.
+                </p>
+                <button class="text-link as-button" onclick="openModal()">View the model <span class="arrow">&rarr;</span></button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-cell">
+                <span class="feature-num">01</span>
+                <h3>Detailed Analysis</h3>
+                <p>Pinpoint the exact claims that need a closer look.</p>
+            </div>
+            <div class="feature-cell">
+                <span class="feature-num">02</span>
+                <h3>High Accuracy</h3>
+                <p>Advanced models evaluate language, context, and credibility.</p>
+            </div>
+            <div class="feature-cell">
+                <span class="feature-num">03</span>
+                <h3>Real-Time Reports</h3>
+                <p>Get a clear, actionable report without the long wait.</p>
+            </div>
+            <div class="feature-cell">
+                <span class="feature-num">04</span>
+                <h3>Source Clarity</h3>
+                <p>Understand where a story comes from and who supports it.</p>
+            </div>
+        </section>
+
+        <!-- Toolkit -->
+        <section class="toolkit" id="tools">
+            <div class="toolkit-intro">
+                <div class="eyebrow light"><span class="eyebrow-line"></span>The Full Toolkit</div>
+                <h2 class="toolkit-title">More ways to find the signal.</h2>
+            </div>
+            <div class="tool-grid">
+                <button class="tool" onclick="selectTool('bias')">
+                    <span class="tool-badge">BD</span>
+                    <span class="tool-body">
+                        <span class="tool-name">Bias Detector</span>
+                        <span class="tool-desc">Spot loaded or one-sided language</span>
+                    </span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+                <button class="tool" onclick="selectTool('sentiment')">
+                    <span class="tool-badge">SA</span>
+                    <span class="tool-body">
+                        <span class="tool-name">Sentiment Analyzer</span>
+                        <span class="tool-desc">Read the emotional tone of a story</span>
+                    </span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+                <button class="tool" onclick="selectTool('source')">
+                    <span class="tool-badge">SC</span>
+                    <span class="tool-body">
+                        <span class="tool-name">Source Checker</span>
+                        <span class="tool-desc">Review the credibility of a publisher</span>
+                    </span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+                <button class="tool" onclick="selectTool('fact')">
+                    <span class="tool-badge">FC</span>
+                    <span class="tool-body">
+                        <span class="tool-name">Fact Checker</span>
+                        <span class="tool-desc">Cross-reference claims with verified facts</span>
+                    </span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+                <button class="tool" onclick="selectTool('readability')">
+                    <span class="tool-badge">RS</span>
+                    <span class="tool-body">
+                        <span class="tool-name">Readability Score</span>
+                        <span class="tool-desc">Assess complexity and reading level</span>
+                    </span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+                <button class="tool" onclick="selectTool('ai')">
+                    <span class="tool-badge">AI</span>
+                    <span class="tool-body">
+                        <span class="tool-name">AI Content Detector</span>
+                        <span class="tool-desc">Identify signs of machine-written copy</span>
+                    </span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>&copy; 2025 TruthBot. Powered by Advanced AI Technology.</span>
+            <span>English-language analysis only</span>
+        </footer>
+    </div>
+
+    <!-- Model Modal -->
+    <div class="modal-overlay" id="modelModal">
         <div class="modal-container" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h1 class="modal-title">Model Performance Details</h1>
-                <p class="modal-subtitle">Advanced Fake News Detection System</p>
-                <button class="close-btn" onclick="closeModal()">×</button>
+                <div>
+                    <div class="eyebrow light"><span class="eyebrow-line"></span>Under the hood</div>
+                    <h2 class="modal-title">Model Performance</h2>
+                    <p class="modal-subtitle">Advanced fake news detection system</p>
+                </div>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
             </div>
+
             <div class="modal-body">
-                <!-- Algorithm Section -->
-                <div class="section">
-                    <div class="section-title">
-                        Algorithm
-                    </div>
-                    <div class="algorithm-card">
-                        <div class="algorithm-name">
-                            Logistic Regression
-                            <span class="accuracy-badge">91.2% Accurate</span>
-                        </div>
+                <div class="m-section">
+                    <h4 class="m-title">Algorithm</h4>
+                    <div class="algo-row">
+                        <span class="algo-name">Logistic Regression</span>
+                        <span class="accuracy-badge">91.2% Accurate</span>
                     </div>
                 </div>
 
-                <!-- Features Section -->
-                <div class="section">
-                    <div class="section-title">
-                        <span class="section-icon">⚡</span>
-                        Key Features
-                    </div>
-                    <div class="features-list">
-                        <div class="feature-item">
-                            <div class="feature-icon"></div>
-                            <div class="feature-text"><strong>Title Analysis:</strong> Combines article titles with content for enhanced context</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"></div>
-                            <div class="feature-text"><strong>Advanced NLP:</strong> TF-IDF vectorization with 5000+ features</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"></div>
-                            <div class="feature-text"><strong>Preprocessing Pipeline:</strong> Cleans news content by lowercasing text and removing non-alphanumeric characters.</div>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon"></div>
-                            <div class="feature-text"><strong>Evaluation & Export:</strong> Measures accuracy, precision, recall, F1-score, and saves both the trained model (model.pkl) and vectorizer (vectorizer.pkl).</div>
-                        </div>
-                    </div>
+                <div class="m-section">
+                    <h4 class="m-title">Key Features</h4>
+                    <ul class="m-list">
+                        <li><strong>Title Analysis:</strong> Combines article titles with content for enhanced context.</li>
+                        <li><strong>Advanced NLP:</strong> TF-IDF vectorization with 5000+ features.</li>
+                        <li><strong>Preprocessing Pipeline:</strong> Lowercases text and removes non-alphanumeric characters.</li>
+                        <li><strong>Evaluation &amp; Export:</strong> Measures accuracy, precision, recall, F1-score, and saves the model (model.pkl) and vectorizer (vectorizer.pkl).</li>
+                    </ul>
                 </div>
 
-                <!-- Metrics Section -->
-                <div class="section">
-                    <div class="section-title">
-                        <span class="section-icon">📊</span>
-                        Model Performance Metrics
-                    </div>
+                <div class="m-section">
+                    <h4 class="m-title">Performance Metrics</h4>
                     <div class="metrics-grid">
-                        <div class="metric-card"><div class="metric-label">Accuracy</div><div class="metric-value">91.2<span class="metric-unit">%</span></div></div>
-                        <div class="metric-card"><div class="metric-label">Precision</div><div class="metric-value">90.4<span class="metric-unit">%</span></div></div>
-                        <div class="metric-card"><div class="metric-label">Recall</div><div class="metric-value">89.1<span class="metric-unit">%</span></div></div>
-                        <div class="metric-card"><div class="metric-label">F1-Score</div><div class="metric-value">89.7<span class="metric-unit">%</span></div></div>
+                        <div class="metric"><span class="metric-label">Accuracy</span><span class="metric-value">91.2<small>%</small></span></div>
+                        <div class="metric"><span class="metric-label">Precision</span><span class="metric-value">90.4<small>%</small></span></div>
+                        <div class="metric"><span class="metric-label">Recall</span><span class="metric-value">89.1<small>%</small></span></div>
+                        <div class="metric"><span class="metric-label">F1-Score</span><span class="metric-value">89.7<small>%</small></span></div>
                     </div>
                 </div>
 
-                <!-- Training Section -->
-                <div class="section">
-                    <div class="section-title"><span class="section-icon">📈</span>Training Information</div>
-                    <div class="data-info">
-                        <div class="data-card"><div class="data-label">Training Data</div><div class="data-value">80% of dataset</div></div>
-                        <div class="data-card"><div class="data-label">Test Data</div><div class="data-value">20% of dataset</div></div>
+                <div class="m-section">
+                    <h4 class="m-title">Training Information</h4>
+                    <div class="split-grid">
+                        <div class="metric"><span class="metric-label">Training Data</span><span class="split-value">80% of dataset</span></div>
+                        <div class="metric"><span class="metric-label">Test Data</span><span class="split-value">20% of dataset</span></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-        
-      </section>
-      <section class="banner">
-        <div class="text">
-            <h1>Why Choose Truthbot?</h1>
-            <p>In an age where misinformation spreads faster than facts, TruthBot empowers you to stay informed with confidence. Built on advanced machine learning and natural language processing, it analyzes thousands of data points to detect patterns of credibility in real time. Whether for students, researchers, or everyday readers, TruthBot provides clarity, accuracy, and transparency—helping you separate truth from deception with ease.</p>
-            <button class="order-btn" style="background:#4e9f6e;"onclick="selectTool('explore')">Explore</button>
-        </div>
-    
-        </section>
-        <!-- Scrollable Features Section -->
-                <div class="features-scroll">
-                    <div class="features-container">
-                        <div class="feature-card">
-                            <div class="feature-icon">📊</div>
-                            <div class="feature-content">
-                                <h3>Detailed Analysis</h3>
-                                <p>Know exactly which part of the text appears suspicious or AI-generated.</p>
-                            </div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">🎯</div>
-                            <div class="feature-content">
-                                <h3>High Accuracy</h3>
-                                <p>Advanced AI models deliver highly reliable detection results.</p>
-                            </div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">📥</div>
-                            <div class="feature-content">
-                                <h3>Real-Time Reports</h3>
-                                <p>Detailed Reports for every detection.</p>
-                            </div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">🌍</div>
-                            <div class="feature-content">
-                                <h3>Language Support</h3>
-                                <p>Specialized exclusively for English-language processing to ensure precise and reliable detection performance.</p>
-
-                            </div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon">⚡</div>
-                            <div class="feature-content">
-                                <h3>Fast Results</h3>
-                                <p>Receive your AI detection report within seconds.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        
-        
-
-        <!-- Additional Tools Section -->
-        <div class="tools-section">
-            <h2 class="tools-title">More AI Detection Tools</h2>
-            <div class="tools-grid">
-                <div class="tool-card" onclick="selectTool('bias')">
-                    <div class="tool-icon">⚖️</div>
-                    <div class="tool-content">
-                        <div class="tool-name">Bias Detector</div>
-                        <div class="tool-description">Identify political or editorial bias in articles</div>
-                    </div>
-                </div>
-                <div class="tool-card" onclick="selectTool('sentiment')">
-                    <div class="tool-icon">😊</div>
-                    <div class="tool-content">
-                        <div class="tool-name">Sentiment Analyzer</div>
-                        <div class="tool-description">Analyze emotional tone and sentiment</div>
-                    </div>
-                </div>
-                <div class="tool-card" onclick="selectTool('source')">
-                    <div class="tool-icon">🌐</div>
-                    <div class="tool-content">
-                        <div class="tool-name">Source Checker</div>
-                        <div class="tool-description">Verify credibility of news sources</div>
-                    </div>
-                </div>
-                <div class="tool-card" onclick="selectTool('fact')">
-                    <div class="tool-icon">✅</div>
-                    <div class="tool-content">
-                        <div class="tool-name">Fact Checker</div>
-                        <div class="tool-description">Cross-reference claims with verified facts</div>
-                    </div>
-                </div>
-                <div class="tool-card" onclick="selectTool('readability')">
-                    <div class="tool-icon">📖</div>
-                    <div class="tool-content">
-                        <div class="tool-name">Readability Score</div>
-                        <div class="tool-description">Assess complexity and reading level</div>
-                    </div>
-                </div>
-                <div class="tool-card" onclick="selectTool('ai')">
-                    <div class="tool-icon">🤖</div>
-                    <div class="tool-content">
-                        <div class="tool-name">AI Content Detector</div>
-                        <div class="tool-description">Detect AI-generated content</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p>&copy; 2025 TruthBot. Powered by Advanced AI Technology.</p>
         </div>
     </div>
 
@@ -274,6 +265,7 @@
         <div class="loading-spinner"></div>
         <div class="loading-text">Analyzing content with AI...</div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
