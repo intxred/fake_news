@@ -1,14 +1,14 @@
 // ================================
 // Configuration (Auto-Detect API)
 // ================================
-let API_BASE_URL;
+const LOCAL_API = "http://localhost:5001/api";
+const LIVE_API = "https://truthbot-api.onrender.com/api";
 
-if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-    API_BASE_URL = "http://localhost:5001/api";
-} else {
-    // Same LAN IP as the frontend, but Flask's port 5001
-    API_BASE_URL = `http://${window.location.hostname}:5001/api`;
-}
+const isLocal =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
+const API_BASE_URL = isLocal ? LOCAL_API : LIVE_API;
 
 console.log("🌐 Using API base:", API_BASE_URL);
 
