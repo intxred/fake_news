@@ -4,268 +4,530 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TruthBot - AI-Powered Fake News Detection</title>
+    <meta name="description" content="Paste a headline and article and TruthBot estimates whether it reads as real or fake news, with a confidence score and the writing signals behind it.">
+    <meta name="theme-color" content="#f0efea">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23dc3b46'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='20' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="page">
 
-        <!-- Header -->
-        <header class="header">
-            <a href="#top" class="logo">
-                <span class="logo-mark">T</span>
-                <span class="logo-text">TRUTHBOT</span>
-            </a>
-            <nav class="nav">
-                <a href="#analyzer">Analyzer</a>
-                <a href="#why">Why TruthBot</a>
-                <a href="#tools">Tools</a>
-            </nav>
-            <button class="upgrade-btn" onclick="selectTool('upgrade')">
-                Upgrade <span class="arrow">&rarr;</span>
+<!-- Icon sprite (Lucide-style, 24px grid, 2px stroke) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a1 1 0 0 1 0-1.4l9.6-9.6a1 1 0 0 1 1.4 0l5.6 5.6a1 1 0 0 1 0 1.4L12 21M22 21H7M5 11l9 9"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-4 0M2.5 13 5 7c.7-1.3 1.4-2 3-2M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+
+<a class="skip-link" href="#workspace">Skip to the workspace</a>
+
+<!-- ============ Header ============ -->
+<header class="header" id="header">
+    <div class="header-inner">
+        <a href="#top" class="logo" aria-label="TruthBot home">
+            <span class="logo-mark">T</span>
+            <span class="logo-text">TRUTHBOT</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Primary">
+            <a href="#workspace" data-spy="workspace">Workspace</a>
+            <a href="#how" data-spy="how">How it works</a>
+            <a href="#why" data-spy="why">Why TruthBot</a>
+            <a href="#tools" data-spy="tools">Tools</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-ghost btn-sm hide-sm" type="button" onclick="openModal()">
+                <svg class="ico"><use href="#i-cpu"/></svg> Model
             </button>
-        </header>
+            <button class="btn btn-ink btn-sm" type="button" onclick="selectTool('upgrade')">
+                Upgrade <svg class="ico arrow"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+                <svg class="ico ico-menu"><use href="#i-menu"/></svg>
+                <svg class="ico ico-close"><use href="#i-x"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
 
-        <!-- Hero -->
-        <section class="hero" id="top">
-            <div class="hero-left">
-                <div class="eyebrow"><span class="eyebrow-line"></span>AI-Powered Media Intelligence</div>
-                <h1 class="hero-title">
-                    Question<br>the<br><span class="red">Headline.</span>
-                </h1>
-                <p class="hero-copy">
-                    Cut through the noise. TruthBot investigates language, sources, and context
-                    so you can decide what deserves your trust.
-                </p>
-                <a href="#analyzer" class="text-link">Check a story <span class="arrow">&rarr;</span></a>
+<main class="page" id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="eyebrow"><span class="eyebrow-line"></span>AI-Powered Media Intelligence</div>
+            <h1 class="hero-title">
+                Question<br>the<br><span class="red">Headline.</span>
+            </h1>
+            <p class="hero-copy">
+                Cut through the noise. TruthBot investigates language, sources, and context
+                so you can decide what deserves your trust.
+            </p>
+            <div class="hero-cta">
+                <a href="#workspace" class="btn btn-red btn-lg">
+                    Check a story <svg class="ico arrow"><use href="#i-arrow"/></svg>
+                </a>
+                <a href="#how" class="btn btn-line btn-lg">See how it works</a>
             </div>
-            <div class="hero-right">
-                <img src="ai.jpg" alt="Phone showing a fake news headline">
-                <div class="stamp">Verify before you share</div>
-                <div class="issue-tag">Issue 01 &mdash; Media Literacy</div>
+            <ul class="hero-points">
+                <li><svg class="ico"><use href="#i-zap"/></svg>Results in seconds</li>
+                <li><svg class="ico"><use href="#i-lock"/></svg>Saved only in your browser</li>
+                <li><svg class="ico"><use href="#i-type"/></svg>English-language text</li>
+            </ul>
+        </div>
+
+        <div class="hero-right" id="heroDemo">
+            <div class="demo-top">
+                <div class="demo-toggle" role="group" aria-label="Choose an example story">
+                    <button type="button" class="demo-tab is-active" data-kind="fake" aria-pressed="true">Fake example</button>
+                    <button type="button" class="demo-tab" data-kind="real" aria-pressed="false">Real example</button>
+                </div>
+                <span class="demo-note">Illustration, not a live result</span>
             </div>
+
+            <article class="clip" id="clip" aria-live="polite">
+                <header class="clip-mast">
+                    <span class="clip-name">The Daily Signal</span>
+                    <span class="clip-edition">Late edition</span>
+                </header>
+                <h3 class="clip-headline" id="clipHeadline"></h3>
+                <p class="clip-byline" id="clipByline"></p>
+                <p class="clip-body" id="clipBody"></p>
+                <div class="clip-scan" aria-hidden="true"></div>
+                <div class="clip-stamp" id="clipStamp" aria-hidden="true"><span id="clipStampWord">FAKE</span></div>
+            </article>
+
+            <div class="demo-result" id="demoResult">
+                <div class="demo-conf">
+                    <div class="demo-conf-top"><span>Confidence</span><b id="demoConf">0%</b></div>
+                    <div class="demo-meter"><span id="demoMeter"></span></div>
+                </div>
+                <ul class="demo-chips" id="demoChips"></ul>
+            </div>
+
+            <div class="demo-foot">Verify before you share</div>
+        </div>
         </section>
 
-        <!-- Analyzer -->
-        <section class="analyzer" id="analyzer">
-            <div class="analyzer-intro">
+    <!-- ============ Workspace ============ -->
+    <section class="workspace-band" id="workspace">
+        <div class="workspace-head">
+            <div>
                 <div class="eyebrow light"><span class="eyebrow-line"></span>Instant Analysis</div>
                 <h2 class="section-title-light">Put the story to the test.</h2>
-                <p>
-                    Add a headline and the article text. We'll scan for credibility signals,
-                    bias, and patterns often found in misleading content.
-                </p>
             </div>
+            <p>
+                Add a headline and the article text. We'll scan for credibility signals,
+                bias, and patterns often found in misleading content.
+            </p>
+        </div>
 
-            <div class="analyzer-card">
-                <label class="field-label" for="newsTitle">Article Headline</label>
-                <input type="text" class="field" id="newsTitle" placeholder="Enter the news article title">
-
-                <label class="field-label" for="newsText">Article Content</label>
-                <textarea class="field" id="newsText" rows="6"
-                    placeholder="Paste the full article or a section you want to verify"></textarea>
-
-                <div class="card-actions">
-                    <div class="mini-links">
-                        <button type="button" class="mini-link" onclick="clearText()">Clear</button>
-                        <button type="button" class="mini-link" onclick="pasteText()">Paste</button>
+        <div class="workspace">
+            <!-- Editor -->
+            <div class="editor" id="editor">
+                <div class="editor-toolbar">
+                    <div class="menu-wrap">
+                        <button class="tool-btn" type="button" id="samplesBtn" aria-haspopup="true" aria-expanded="false">
+                            <svg class="ico"><use href="#i-sparkles"/></svg> Try an example
+                            <svg class="ico ico-sm"><use href="#i-chevron"/></svg>
+                        </button>
+                        <div class="dropdown" id="samplesMenu" role="menu" hidden></div>
                     </div>
-                    <button class="analyze-btn" id="analyzeBtn" onclick="analyzeNews()">
-                        Analyze Article <span class="arrow">&rarr;</span>
+                    <span class="toolbar-gap"></span>
+                    <button class="tool-btn" type="button" onclick="pasteText()" title="Paste from clipboard">
+                        <svg class="ico"><use href="#i-paste"/></svg><span class="tb-label">Paste</span>
+                    </button>
+                    <button class="tool-btn" type="button" onclick="clearText()" title="Clear (Ctrl+Shift+C)">
+                        <svg class="ico"><use href="#i-eraser"/></svg><span class="tb-label">Clear</span>
                     </button>
                 </div>
 
-                <!-- Results -->
-                <div class="result-container" id="resultContainer">
-                    <button class="result-close" id="closeResult" aria-label="Close result">&times;</button>
-                    <div class="result-header">
-                        <div class="result-icon" id="resultIcon"></div>
-                        <div class="result-text">
-                            <div class="result-title" id="resultTitle"></div>
-                            <div class="result-subtitle" id="resultSubtitle"></div>
+                <div class="editor-body">
+                    <label class="sr-only" for="newsTitle">Article headline</label>
+                    <textarea class="title-input" id="newsTitle" rows="1" placeholder="Article headline" autocomplete="off" maxlength="300"></textarea>
+
+                    <label class="sr-only" for="newsText">Article content</label>
+                    <textarea class="body-input" id="newsText" rows="10"
+                        placeholder="Paste the full article or a section you want to verify"></textarea>
+                    <div class="scan-line" aria-hidden="true"></div>
+                </div>
+
+                <div class="editor-status">
+                    <div class="stats" aria-live="polite">
+                        <span><b id="wordCount">0</b> words</span>
+                        <span><b id="charCount">0</b> characters</span>
+                        <span class="hide-xs"><b id="readTime">0 min</b> read</span>
+                    </div>
+                    <div class="min-meter" id="minMeter" title="At least 20 characters are needed">
+                        <span class="min-meter-bar"><span id="minMeterFill"></span></span>
+                        <span class="min-meter-text" id="minMeterText">20 characters to start</span>
+                    </div>
+                </div>
+
+                <div class="editor-actions">
+                    <p class="field-error" id="fieldError" role="alert" hidden></p>
+                    <span class="kbd-hint hide-sm"><kbd>Ctrl</kbd><kbd>Enter</kbd> to analyze</span>
+                    <button class="btn btn-red btn-lg" id="analyzeBtn" type="button" onclick="analyzeNews()">
+                        <span class="btn-label">Analyze Article</span>
+                        <svg class="ico arrow"><use href="#i-arrow"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results / history panel -->
+            <aside class="panel" id="panel" aria-label="Results">
+                <div class="tabs" role="tablist">
+                    <button class="tab is-active" role="tab" id="tabResult" aria-selected="true" aria-controls="paneResult" type="button">
+                        <svg class="ico"><use href="#i-shield"/></svg> Result
+                    </button>
+                    <button class="tab" role="tab" id="tabHistory" aria-selected="false" aria-controls="paneHistory" type="button">
+                        <svg class="ico"><use href="#i-history"/></svg> History
+                        <span class="tab-count" id="historyCount" hidden>0</span>
+                    </button>
+                </div>
+
+                <!-- Result pane -->
+                <div class="pane" id="paneResult" role="tabpanel" aria-labelledby="tabResult">
+                    <!-- Empty -->
+                    <div class="state state-empty" id="stateEmpty">
+                        <div class="empty-art" aria-hidden="true">
+                            <svg class="ico"><use href="#i-file"/></svg>
+                        </div>
+                        <h3>Your verdict appears here</h3>
+                        <p>Paste a story on the left, or start with an example, then press Analyze.</p>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="state state-loading" id="stateLoading" hidden>
+                        <div class="skel skel-stamp"></div>
+                        <div class="skel skel-line w70"></div>
+                        <div class="skel skel-line w50"></div>
+                        <div class="skel skel-block"></div>
+                        <p class="loading-note" role="status">Analyzing your article...</p>
+                    </div>
+
+                    <!-- Error -->
+                    <div class="state state-error" id="stateError" hidden>
+                        <div class="empty-art err" aria-hidden="true"><svg class="ico"><use href="#i-alert"/></svg></div>
+                        <h3>Couldn't reach the analysis server</h3>
+                        <p id="errorMsg">Something went wrong.</p>
+                        <button class="btn btn-ink btn-sm" type="button" onclick="analyzeNews()">Try again</button>
+                    </div>
+
+                    <!-- Result -->
+                    <div class="result" id="resultContainer" hidden>
+                        <div class="verdict">
+                            <div class="verdict-stamp" id="verdictStamp"><span id="verdictWord">REAL</span></div>
+                            <div class="verdict-text">
+                                <div class="result-title" id="resultTitle"></div>
+                                <div class="result-subtitle" id="resultSubtitle"></div>
+                            </div>
+                        </div>
+
+                        <div class="gauge-row">
+                            <div class="gauge" aria-hidden="true">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="gauge-track" cx="60" cy="60" r="52"/>
+                                    <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52"/>
+                                </svg>
+                                <div class="gauge-num"><span id="confidenceText">0</span><small>%</small></div>
+                            </div>
+                            <div class="gauge-meta">
+                                <div class="gauge-label">Confidence</div>
+                                <div class="gauge-band" id="confidenceBand"></div>
+                                <p class="gauge-help">How sure the model is about this verdict.</p>
+                            </div>
+                        </div>
+
+                        <div class="spectrum" aria-hidden="true">
+                            <div class="spectrum-bar"><span class="spectrum-marker" id="spectrumMarker"></span></div>
+                            <div class="spectrum-ends"><span>Fake</span><span>Real</span></div>
+                        </div>
+
+                        <div class="signals">
+                            <div class="signals-head">
+                                <h4>Writing signals</h4>
+                                <span>Checked in your browser. These don't affect the verdict.</span>
+                            </div>
+                            <ul class="signal-list" id="signalList"></ul>
+                        </div>
+
+                        <p class="disclaimer">An AI estimate of writing style and patterns. It isn't a fact-check, so confirm important claims with trusted sources.</p>
+
+                        <div class="result-actions">
+                            <button class="btn btn-ink btn-sm" type="button" id="copyBtn">
+                                <svg class="ico"><use href="#i-copy"/></svg><span>Copy results</span>
+                            </button>
+                            <button class="btn btn-line btn-sm" type="button" id="closeResult">
+                                <svg class="ico"><use href="#i-x"/></svg>Dismiss
+                            </button>
                         </div>
                     </div>
-                    <div class="confidence-section">
-                        <div class="confidence-top">
-                            <span class="confidence-label">Confidence Level</span>
-                            <span class="confidence-text" id="confidenceText"></span>
+                </div>
+
+                <!-- History pane -->
+                <div class="pane" id="paneHistory" role="tabpanel" aria-labelledby="tabHistory" hidden>
+                    <div class="history-empty" id="historyEmpty">
+                        <div class="empty-art" aria-hidden="true"><svg class="ico"><use href="#i-history"/></svg></div>
+                        <h3>No analyses yet</h3>
+                        <p>Each article you analyze is saved here, in this browser only.</p>
+                    </div>
+                    <ul class="history-list" id="historyList"></ul>
+                    <button class="mini-link" type="button" id="clearHistory" hidden>
+                        <svg class="ico"><use href="#i-trash"/></svg> Clear history
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="how" id="how">
+        <div class="section-head">
+            <div class="eyebrow"><span class="eyebrow-line"></span>How it works</div>
+            <h2 class="section-title">From pasted text to a verdict in three steps.</h2>
+        </div>
+
+        <div class="how-grid">
+            <div class="steps" role="tablist" aria-label="Steps" id="steps">
+                <button class="step is-active" role="tab" aria-selected="true" aria-controls="stagePanel" data-step="0" type="button">
+                    <span class="step-num">1</span>
+                    <span class="step-body">
+                        <span class="step-name">Add the story</span>
+                        <span class="step-desc">Paste a headline and the article text.</span>
+                    </span>
+                </button>
+                <button class="step" role="tab" aria-selected="false" aria-controls="stagePanel" data-step="1" type="button">
+                    <span class="step-num">2</span>
+                    <span class="step-body">
+                        <span class="step-name">The model reads it</span>
+                        <span class="step-desc">Text is cleaned and turned into TF-IDF features.</span>
+                    </span>
+                </button>
+                <button class="step" role="tab" aria-selected="false" aria-controls="stagePanel" data-step="2" type="button">
+                    <span class="step-num">3</span>
+                    <span class="step-body">
+                        <span class="step-name">Review the verdict</span>
+                        <span class="step-desc">See Real or Fake, a confidence score and writing signals.</span>
+                    </span>
+                </button>
+                <div class="step-progress" aria-hidden="true"><span id="stepProgress"></span></div>
+            </div>
+
+            <div class="stage" id="stagePanel" role="tabpanel">
+                <!-- stage 1 -->
+                <div class="stage-view is-active" data-view="0">
+                    <div class="mock-editor">
+                        <div class="mock-title">City council approves new bike lanes</div>
+                        <div class="mock-line"></div><div class="mock-line w80"></div><div class="mock-line w90"></div><div class="mock-line w40"></div>
+                        <div class="mock-btn">Analyze Article</div>
+                    </div>
+                    <p class="stage-note">The headline and body are read together, so the title adds context to the text.</p>
+                </div>
+                <!-- stage 2 -->
+                <div class="stage-view" data-view="1">
+                    <div class="pipeline">
+                        <div class="pipe-node"><svg class="ico"><use href="#i-file"/></svg><span>Your text</span></div>
+                        <div class="pipe-link"></div>
+                        <div class="pipe-node"><svg class="ico"><use href="#i-type"/></svg><span>Lowercase and clean</span></div>
+                        <div class="pipe-link"></div>
+                        <div class="pipe-node"><svg class="ico"><use href="#i-layers"/></svg><span>TF-IDF features</span></div>
+                        <div class="pipe-link"></div>
+                        <div class="pipe-node hot"><svg class="ico"><use href="#i-cpu"/></svg><span>Classifier</span></div>
+                    </div>
+                    <p class="stage-note">Everything runs on the server you're connected to. The model was trained on a labeled news dataset.</p>
+                </div>
+                <!-- stage 3 -->
+                <div class="stage-view" data-view="2">
+                    <div class="mini-result">
+                        <span class="mini-stamp real">Real</span>
+                        <div>
+                            <div class="mini-result-title">Likely Credible News</div>
+                            <div class="mini-result-bar"><span></span></div>
+                            <div class="mini-result-meta">Confidence score and writing signals included</div>
                         </div>
-                        <div class="confidence-bar">
-                            <div class="confidence-fill" id="confidenceFill"></div>
-                        </div>
                     </div>
-                    <div class="result-details" id="resultDetails"></div>
+                    <p class="stage-note">Treat it as a second opinion. Always confirm important claims with trusted sources.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Why TruthBot -->
-        <section class="why" id="why">
-            <div class="why-side">
-                <span class="why-num">02</span>
-                <span class="why-label">Why TruthBot?</span>
-            </div>
-            <div class="why-main">
-                <div class="eyebrow"><span class="eyebrow-line"></span>From Headlines to Truth</div>
-                <h2 class="why-title">Fast news<br>needs<br><span class="red">better<br>questions.</span></h2>
-                <p class="why-copy">
-                    Misinformation moves quickly. TruthBot helps readers slow down, inspect the
-                    evidence, and understand what makes a story credible. By evaluating linguistic
-                    patterns, context, and source reliability, it doesn't just flag suspicious
-                    content, it shows why information may be misleading. Built for students,
-                    researchers, and everyday readers who want clarity without the jargon.
-                </p>
-                <button class="text-link as-button" onclick="openModal()">View the model <span class="arrow">&rarr;</span></button>
-            </div>
-        </section>
+    <!-- ============ Why ============ -->
+    <section class="why" id="why">
+        <div class="why-main">
+            <div class="eyebrow"><span class="eyebrow-line"></span>From Headlines to Truth</div>
+            <h2 class="why-title">Fast news<br>needs<br><span class="red">better<br>questions.</span></h2>
+        </div>
+        <div class="why-side">
+            <p class="why-copy">
+                Misinformation moves quickly. TruthBot helps readers slow down, inspect the
+                evidence, and understand what makes a story credible. By evaluating linguistic
+                patterns, context, and source reliability, it doesn't just flag suspicious
+                content, it shows why information may be misleading. Built for students,
+                researchers, and everyday readers who want clarity without the jargon.
+            </p>
+            <button class="btn btn-ink" type="button" onclick="openModal()">
+                View the model <svg class="ico arrow"><use href="#i-arrow"/></svg>
+            </button>
+        </div>
+    </section>
 
-        <section class="features">
-            <div class="feature-cell">
-                <span class="feature-num">01</span>
-                <h3>Detailed Analysis</h3>
-                <p>Pinpoint the exact claims that need a closer look.</p>
-            </div>
-            <div class="feature-cell">
-                <span class="feature-num">02</span>
-                <h3>High Accuracy</h3>
-                <p>Advanced models evaluate language, context, and credibility.</p>
-            </div>
-            <div class="feature-cell">
-                <span class="feature-num">03</span>
-                <h3>Real-Time Reports</h3>
-                <p>Get a clear, actionable report without the long wait.</p>
-            </div>
-            <div class="feature-cell">
-                <span class="feature-num">04</span>
-                <h3>Source Clarity</h3>
-                <p>Understand where a story comes from and who supports it.</p>
-            </div>
-        </section>
+    <section class="features">
+        <article class="feature-cell">
+            <span class="feature-icon"><svg class="ico"><use href="#i-search"/></svg></span>
+            <h3>Detailed Analysis</h3>
+            <p>Pinpoint the exact claims that need a closer look.</p>
+        </article>
+        <article class="feature-cell">
+            <span class="feature-icon"><svg class="ico"><use href="#i-shield"/></svg></span>
+            <h3>High Accuracy</h3>
+            <p>Advanced models evaluate language, context, and credibility.</p>
+        </article>
+        <article class="feature-cell">
+            <span class="feature-icon"><svg class="ico"><use href="#i-zap"/></svg></span>
+            <h3>Real-Time Reports</h3>
+            <p>Get a clear, actionable report without the long wait.</p>
+        </article>
+        <article class="feature-cell">
+            <span class="feature-icon"><svg class="ico"><use href="#i-link"/></svg></span>
+            <h3>Source Clarity</h3>
+            <p>Understand where a story comes from and who supports it.</p>
+        </article>
+    </section>
 
-        <!-- Toolkit -->
-        <section class="toolkit" id="tools">
-            <div class="toolkit-intro">
-                <div class="eyebrow light"><span class="eyebrow-line"></span>The Full Toolkit</div>
-                <h2 class="toolkit-title">More ways to find the signal.</h2>
-            </div>
-            <div class="tool-grid">
-                <button class="tool" onclick="selectTool('bias')">
-                    <span class="tool-badge">BD</span>
-                    <span class="tool-body">
-                        <span class="tool-name">Bias Detector</span>
-                        <span class="tool-desc">Spot loaded or one-sided language</span>
-                    </span>
-                    <span class="arrow">&rarr;</span>
-                </button>
-                <button class="tool" onclick="selectTool('sentiment')">
-                    <span class="tool-badge">SA</span>
-                    <span class="tool-body">
-                        <span class="tool-name">Sentiment Analyzer</span>
-                        <span class="tool-desc">Read the emotional tone of a story</span>
-                    </span>
-                    <span class="arrow">&rarr;</span>
-                </button>
-                <button class="tool" onclick="selectTool('source')">
-                    <span class="tool-badge">SC</span>
-                    <span class="tool-body">
-                        <span class="tool-name">Source Checker</span>
-                        <span class="tool-desc">Review the credibility of a publisher</span>
-                    </span>
-                    <span class="arrow">&rarr;</span>
-                </button>
-                <button class="tool" onclick="selectTool('fact')">
-                    <span class="tool-badge">FC</span>
-                    <span class="tool-body">
-                        <span class="tool-name">Fact Checker</span>
-                        <span class="tool-desc">Cross-reference claims with verified facts</span>
-                    </span>
-                    <span class="arrow">&rarr;</span>
-                </button>
-                <button class="tool" onclick="selectTool('readability')">
-                    <span class="tool-badge">RS</span>
-                    <span class="tool-body">
-                        <span class="tool-name">Readability Score</span>
-                        <span class="tool-desc">Assess complexity and reading level</span>
-                    </span>
-                    <span class="arrow">&rarr;</span>
-                </button>
-                <button class="tool" onclick="selectTool('ai')">
-                    <span class="tool-badge">AI</span>
-                    <span class="tool-body">
-                        <span class="tool-name">AI Content Detector</span>
-                        <span class="tool-desc">Identify signs of machine-written copy</span>
-                    </span>
-                    <span class="arrow">&rarr;</span>
-                </button>
-            </div>
-        </section>
+    <!-- ============ Toolkit ============ -->
+    <section class="toolkit" id="tools">
+        <div class="toolkit-intro">
+            <div class="eyebrow light"><span class="eyebrow-line"></span>The Full Toolkit</div>
+            <h2 class="toolkit-title">More ways to find the signal.</h2>
+            <p>These tools are on the roadmap and will arrive in future versions.</p>
+        </div>
+        <div class="tool-grid">
+            <button class="tool" type="button" onclick="selectTool('bias')">
+                <span class="tool-icon"><svg class="ico"><use href="#i-scale"/></svg></span>
+                <span class="tool-body"><span class="tool-name">Bias Detector</span><span class="tool-desc">Spot loaded or one-sided language</span></span>
+                <span class="soon">Soon</span>
+            </button>
+            <button class="tool" type="button" onclick="selectTool('sentiment')">
+                <span class="tool-icon"><svg class="ico"><use href="#i-smile"/></svg></span>
+                <span class="tool-body"><span class="tool-name">Sentiment Analyzer</span><span class="tool-desc">Read the emotional tone of a story</span></span>
+                <span class="soon">Soon</span>
+            </button>
+            <button class="tool" type="button" onclick="selectTool('source')">
+                <span class="tool-icon"><svg class="ico"><use href="#i-link"/></svg></span>
+                <span class="tool-body"><span class="tool-name">Source Checker</span><span class="tool-desc">Review the credibility of a publisher</span></span>
+                <span class="soon">Soon</span>
+            </button>
+            <button class="tool" type="button" onclick="selectTool('fact')">
+                <span class="tool-icon"><svg class="ico"><use href="#i-check"/></svg></span>
+                <span class="tool-body"><span class="tool-name">Fact Checker</span><span class="tool-desc">Cross-reference claims with verified facts</span></span>
+                <span class="soon">Soon</span>
+            </button>
+            <button class="tool" type="button" onclick="selectTool('readability')">
+                <span class="tool-icon"><svg class="ico"><use href="#i-book"/></svg></span>
+                <span class="tool-body"><span class="tool-name">Readability Score</span><span class="tool-desc">Assess complexity and reading level</span></span>
+                <span class="soon">Soon</span>
+            </button>
+            <button class="tool" type="button" onclick="selectTool('ai')">
+                <span class="tool-icon"><svg class="ico"><use href="#i-cpu"/></svg></span>
+                <span class="tool-body"><span class="tool-name">AI Content Detector</span><span class="tool-desc">Identify signs of machine-written copy</span></span>
+                <span class="soon">Soon</span>
+            </button>
+        </div>
+    </section>
 
-        <footer class="footer">
-            <span>&copy; 2025 TruthBot. Powered by Advanced AI Technology.</span>
-            <span>English-language analysis only</span>
-        </footer>
-    </div>
+    <footer class="footer">
+        <div class="footer-brand">
+            <a href="#top" class="logo"><span class="logo-mark">T</span><span class="logo-text">TRUTHBOT</span></a>
+            <span>&copy; <span id="year">2026</span> TruthBot. Powered by Advanced AI Technology.</span>
+        </div>
+        <span>English-language analysis only</span>
+    </footer>
+</main>
 
-    <!-- Model Modal -->
-    <div class="modal-overlay" id="modelModal">
-        <div class="modal-container" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <div>
-                    <div class="eyebrow light"><span class="eyebrow-line"></span>Under the hood</div>
-                    <h2 class="modal-title">Model Performance</h2>
-                    <p class="modal-subtitle">Advanced fake news detection system</p>
+<!-- Model Modal -->
+<div class="modal-overlay" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-container" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <div>
+                <div class="eyebrow light"><span class="eyebrow-line"></span>Under the hood</div>
+                <h2 class="modal-title" id="modalTitle">Model Performance</h2>
+                <p class="modal-subtitle">Advanced fake news detection system</p>
+            </div>
+            <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+        </div>
+
+        <div class="modal-body">
+            <div class="m-section">
+                <h4 class="m-title">Algorithm</h4>
+                <div class="algo-row">
+                    <span class="algo-name">Logistic Regression</span>
+                    <span class="accuracy-badge">91.2% Accurate</span>
                 </div>
-                <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
             </div>
 
-            <div class="modal-body">
-                <div class="m-section">
-                    <h4 class="m-title">Algorithm</h4>
-                    <div class="algo-row">
-                        <span class="algo-name">Logistic Regression</span>
-                        <span class="accuracy-badge">91.2% Accurate</span>
-                    </div>
-                </div>
+            <div class="m-section">
+                <h4 class="m-title">Key Features</h4>
+                <ul class="m-list">
+                    <li><strong>Title Analysis:</strong> Combines article titles with content for enhanced context.</li>
+                    <li><strong>Advanced NLP:</strong> TF-IDF vectorization with 5000+ features.</li>
+                    <li><strong>Preprocessing Pipeline:</strong> Lowercases text and removes non-alphanumeric characters.</li>
+                    <li><strong>Evaluation &amp; Export:</strong> Measures accuracy, precision, recall, F1-score, and saves the model (model.pkl) and vectorizer (vectorizer.pkl).</li>
+                </ul>
+            </div>
 
-                <div class="m-section">
-                    <h4 class="m-title">Key Features</h4>
-                    <ul class="m-list">
-                        <li><strong>Title Analysis:</strong> Combines article titles with content for enhanced context.</li>
-                        <li><strong>Advanced NLP:</strong> TF-IDF vectorization with 5000+ features.</li>
-                        <li><strong>Preprocessing Pipeline:</strong> Lowercases text and removes non-alphanumeric characters.</li>
-                        <li><strong>Evaluation &amp; Export:</strong> Measures accuracy, precision, recall, F1-score, and saves the model (model.pkl) and vectorizer (vectorizer.pkl).</li>
-                    </ul>
+            <div class="m-section">
+                <h4 class="m-title">Performance Metrics</h4>
+                <div class="metrics-grid">
+                    <div class="metric"><span class="metric-label">Accuracy</span><span class="metric-value">91.2<small>%</small></span></div>
+                    <div class="metric"><span class="metric-label">Precision</span><span class="metric-value">90.4<small>%</small></span></div>
+                    <div class="metric"><span class="metric-label">Recall</span><span class="metric-value">89.1<small>%</small></span></div>
+                    <div class="metric"><span class="metric-label">F1-Score</span><span class="metric-value">89.7<small>%</small></span></div>
                 </div>
+            </div>
 
-                <div class="m-section">
-                    <h4 class="m-title">Performance Metrics</h4>
-                    <div class="metrics-grid">
-                        <div class="metric"><span class="metric-label">Accuracy</span><span class="metric-value">91.2<small>%</small></span></div>
-                        <div class="metric"><span class="metric-label">Precision</span><span class="metric-value">90.4<small>%</small></span></div>
-                        <div class="metric"><span class="metric-label">Recall</span><span class="metric-value">89.1<small>%</small></span></div>
-                        <div class="metric"><span class="metric-label">F1-Score</span><span class="metric-value">89.7<small>%</small></span></div>
-                    </div>
-                </div>
-
-                <div class="m-section">
-                    <h4 class="m-title">Training Information</h4>
-                    <div class="split-grid">
-                        <div class="metric"><span class="metric-label">Training Data</span><span class="split-value">80% of dataset</span></div>
-                        <div class="metric"><span class="metric-label">Test Data</span><span class="split-value">20% of dataset</span></div>
-                    </div>
+            <div class="m-section">
+                <h4 class="m-title">Training Information</h4>
+                <div class="split-grid">
+                    <div class="metric"><span class="metric-label">Training Data</span><span class="split-value">80% of dataset</span></div>
+                    <div class="metric"><span class="metric-label">Test Data</span><span class="split-value">20% of dataset</span></div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <div class="loading-text">Analyzing content with AI...</div>
-    </div>
+<!-- Toasts -->
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
